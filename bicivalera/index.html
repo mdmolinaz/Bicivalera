@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BiciValera - Sistema de Bicicletas Compartidas</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>BiciValera</h1>
+            <p>Sistema de Bicicletas Compartidas de Valera</p>
+        </header>
+
+        <main>
+            <div class="system-controls">
+                <button id="borrowBtn" class="btn primary">Retirar Bicicleta</button>
+                <button id="returnBtn" class="btn secondary">Devolver Bicicleta</button>
+            </div>
+
+            <div id="borrowSection" class="section active">
+                <h2>Retirar una Bicicleta</h2>
+                <div class="form-group">
+                    <label for="borrowStation">Selecciona una estación:</label>
+                    <select id="borrowStation">
+                        <option value="">-- Selecciona una estación --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="availableBikes">Bicicletas disponibles:</label>
+                    <select id="availableBikes">
+                        <option value="">-- Primero selecciona una estación --</option>
+                    </select>
+                </div>
+                <button id="confirmBorrow" class="btn primary">Confirmar Retiro</button>
+            </div>
+
+            <div id="returnSection" class="section">
+                <h2>Devolver una Bicicleta</h2>
+                <div class="form-group">
+                    <label for="returnStation">Selecciona estación de devolución:</label>
+                    <select id="returnStation">
+                        <option value="">-- Selecciona una estación --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="borrowedBikes">Bicicletas en uso:</label>
+                    <select id="borrowedBikes">
+                        <option value="">-- No hay bicicletas en uso --</option>
+                    </select>
+                </div>
+                <button id="confirmReturn" class="btn primary">Confirmar Devolución</button>
+            </div>
+
+            <div class="status-section">
+                <h2>Estado del Sistema</h2>
+                <div id="stationsStatus" class="stations-grid">
+                    <!-- Las estaciones se cargarán aquí dinámicamente -->
+                </div>
+            </div>
+
+            <div class="history-section">
+                <h2>Historial de Viajes</h2>
+                <div id="travelHistory">
+                    <p>No hay viajes registrados aún.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para mostrar información -->
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="modalTitle">Información</h3>
+            <p id="modalMessage"></p>
+            <button id="modalClose" class="btn primary">Aceptar</button>
+        </div>
+    </div>
+
+    <script src="js/stations.js"></script>
+    <script src="js/bikes.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
